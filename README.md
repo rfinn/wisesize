@@ -2,6 +2,12 @@
 
 Reusable scripts and notes for SGA/WiseSize analysis.
 
+## Project handoff and completion
+
+The [one-month handoff and project completion plan](docs/project_handoff_and_completion_plan.md)
+covers preservation and QC of Kim's existing GALFIT results, a reproducible
+grawp workflow for individual targets and the full sample, and paper milestones.
+
 ## SGA-2025 AP03 CIGALE preprocessing
 
 Code and notes:
