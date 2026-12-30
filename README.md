@@ -8,6 +8,19 @@ The [one-month handoff and project completion plan](docs/project_handoff_and_com
 covers preservation and QC of Kim's existing GALFIT results, a reproducible
 grawp workflow for individual targets and the full sample, and paper milestones.
 
+## GALFIT target selection and grawp jobs
+
+Parent tables and the November 30 target selection remain here: W1 S/N > 10 in
+AP01 or AP03 **and** W3 S/N > 10 in AP01 or AP03, preserving all parent rows and
+keeping `GALFIT_TARGET_FLAG` separate from `WISESIZE_FLAG`.
+
+The maintained preparation, fitting, SLURM, collection, and QC tools are now in
+[`mucho-galfit-wisesize`](https://github.com/rfinn/mucho-galfit-wisesize), checked
+out locally at `/Users/rfinn/github/mucho-galfit-wisesize`. The
+[earlier workflow draft](docs/galfit_grawp_workflow.md) and local draft bundles
+are historical prototypes; use the new repository for corrected grawp paths,
+separate preparation, and short GALFIT filename handling.
+
 ## SGA-2025 AP03 CIGALE preprocessing
 
 Code and notes:

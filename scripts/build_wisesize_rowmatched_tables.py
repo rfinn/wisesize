@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import sys
 import warnings
 from pathlib import Path
 
@@ -13,6 +14,9 @@ from astropy.coordinates import SkyCoord
 from astropy.io import fits
 from astropy.table import Column, MaskedColumn, Table
 from astropy.units import UnitsWarning
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from galfit_targets import add_galfit_target_flag
 
 
 SGA_PATH = Path("/Users/rfinn/research/SGA2025/SGA2025-v1.0.fits")
@@ -171,7 +175,7 @@ def build_parent() -> Table:
         & (as_plain_array(parent["DEC"], fill_value=np.nan) > -10.0)
         & (as_plain_array(parent["DEC"], fill_value=np.nan) < 85.0)
     )
-    return parent
+    return add_galfit_target_flag(parent)
 
 
 def normalize_sgaid(values: Column | MaskedColumn) -> np.ndarray:
@@ -311,6 +315,7 @@ def build_all() -> None:
 
     print(f"Wrote {parent_path} rows={len(parent)} WISESIZE_FLAG={np.count_nonzero(parent['WISESIZE_FLAG'])}")
     print(f"RADEC_FLAG={np.count_nonzero(parent['RADEC_FLAG'])}")
+    print(f"GALFIT_TARGET_FLAG={np.count_nonzero(parent['GALFIT_TARGET_FLAG'])}")
 
     for spec in MATCH_TABLES:
         matched, nmatch, duplicates = build_matched_table(parent, spec)

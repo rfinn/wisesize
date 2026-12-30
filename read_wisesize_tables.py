@@ -17,6 +17,8 @@ import numpy as np
 from astropy.table import Table
 from astropy.units import UnitsWarning
 
+from galfit_targets import galfit_target_flag, validate_parent
+
 
 class wstables:
     """Class containing the row-matched WISEsize tables."""
@@ -79,7 +81,15 @@ class wstables:
     def read_parent(self):
         """Read the canonical SGA parent table; store as self.parent."""
         self.parent = self.read_table("parent")
+        validate_parent(self.parent)
         self.sgaid = np.asarray(self.parent["SGAID"])
+        if "GALFIT_TARGET_FLAG" in self.parent.colnames:
+            self.galfit_target_flag = np.asarray(self.parent["GALFIT_TARGET_FLAG"], dtype=bool)
+            if not np.array_equal(self.galfit_target_flag, galfit_target_flag(self.parent)):
+                raise ValueError("Stored GALFIT_TARGET_FLAG disagrees with the agreed S/N selection.")
+        else:
+            # Older parent files remain readable; persistence is an explicit operation.
+            self.galfit_target_flag = galfit_target_flag(self.parent)
 
     def read_cigale(self):
         """Read CIGALE results matched to the parent; store as self.cigale."""

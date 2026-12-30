@@ -4,6 +4,14 @@ Prepared November 2, 2026. Working handoff window: November 2–December 2,
 2026; confirm Kim's final working day and bring the sign-off forward if needed.
 Owners and dates below are proposed, pending agreement with Kim and collaborators.
 
+**November 30 update:** Rose and Greg chose a new SGAID-based GALFIT selection
+rather than reconstructing Kim's historical sample. The
+[implemented target selection and grawp workflow](galfit_grawp_workflow.md)
+preserves all 48,629 parent rows, selects 28,078 targets, and provides pilot/full
+submission bundles. Historical catalog membership remains separate from fit
+success and scientific acceptance. The dated schedule below is the original
+handoff proposal, not a statement that those milestones were completed.
+
 ## Outcomes
 
 By Kim's departure, Rose should be able to explain the fitting choices, assess
